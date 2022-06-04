@@ -184,6 +184,60 @@ Get Bookings
 ]
 ```
 
+### `POST` `/bookings`
+Make Bookings for a week
+
+#### Request Body
+```json
+{
+  "year": 2022,
+  "weekOfYear": 52,
+  "meal_count": [
+    {
+      "day": "SUN"
+      "VEG": 10
+      "NON_VEG": 10
+    },
+    {
+      "day": "MON"
+      "VEG": 10
+      "NON_VEG": 10
+    },
+    {
+      "day": "TUE"
+      "VEG": 10
+      "NON_VEG": 10
+    },
+    {
+      "day": "WED"
+      "VEG": 10
+      "NON_VEG": 10
+    },
+    {
+      "day": "THU"
+      "VEG": 10
+      "NON_VEG": 10
+    },
+    {
+      "day": "FRI"
+      "VEG": 10
+      "NON_VEG": 10
+    },
+    {
+      "day": "SAT"
+      "VEG": 10
+      "NON_VEG": 10
+    }
+  ]
+}
+```
+
+#### Response Codes
+- 201
+- 404
+- 500
+
+
 ### `DELETE` `/bookings/{id}`
 Cancel Booking
 
