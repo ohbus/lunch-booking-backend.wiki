@@ -44,4 +44,21 @@
 
 ## Caterer Endpoints
 
-### `POST` `/bookings/scan/{qrcode}`
+### `POST` `/bookings/scan/{booking_id}` 🔒 
+Response Codes
+- 200
+- 404
+- 500
+
+#### Response Body for **200**
+```json
+{
+  "id": 123,
+  "meal_prefernce": "VEG/NON_VEG",
+  "dayOfBooking": "YYYY-MM-DD",
+  "createdAt": "000000000000",
+  "creadtedBy": "hello@subho.xyz",
+  "updatedAt": "0000000000000",
+  "updatedBy": "hello@subho.xyz"
+}
+```
