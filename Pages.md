@@ -27,12 +27,12 @@
 - A different page for scanning QR Codes.
 - Review the bookings which are pending approval.
 - View Past Bookings.
-- View Meal Preferences and User Data _(optioanl)_ _(same as Caterer)_
+- View Meal Preferences and User Data _(optional)_ _(same as Caterer)_
 
 
-
-
-
-
-
-
+## Pages for Admin
+- Same as **Employee.** (Dashboard) _(same as Employee)_
+- Block User
+- Alter User Data
+- Manage Roles
+- Everything else remains the same as **Manager**
