@@ -17,15 +17,15 @@
 ### Booking Create Model
 ```json
 {
-  "weekOfYear": 52
-  "year": 2022
+  "weekOfYear": 52,
+  "year": 2022,
   "SUN": "VEG/NON_VEG",
   "MON": "VEG/NON_VEG",
   "TUE": "VEG/NON_VEG",
   "WED": "VEG/NON_VEG",
   "THU": "VEG/NON_VEG",
   "FRI": "VEG/NON_VEG",
-  "SAT": "VEG/NON_VEG",
+  "SAT": "VEG/NON_VEG"
 }
 ```
 
@@ -153,6 +153,17 @@ Show QR Code for current day booking
 
 ### `GET` `/bookings?year=2024&weekOfYear=52`
 Get Bookings
+
+#### Request Parameters
+- year
+- weekOfYear
+
+#### Response Codes
+- 200
+- 404
+- 500
+
+#### Response Body for `200`
 ```json
 [
   {
