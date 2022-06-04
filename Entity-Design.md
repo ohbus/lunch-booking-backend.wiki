@@ -1,4 +1,4 @@
-## `USER` Table
+## `User` Table
 | Column Name    |     Column Definition     |
 |----------------|:-------------------------:|
 | id             | Long - (PK)               |
