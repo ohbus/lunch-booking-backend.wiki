@@ -48,6 +48,10 @@
 ### `GET` `/bookings/count?year=2022&weekOfYear=52`
 Get Bookings Count
 
+#### Request Parameters
+- year
+- weekOfYear
+
 #### Response Codes
 - 200
 - 404
