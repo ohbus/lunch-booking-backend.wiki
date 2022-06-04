@@ -184,4 +184,10 @@ Get Bookings
 ]
 ```
 
+### `DELETE` `/bookings/{id}`
+Cancel Booking
 
+#### Response Codes
+- 200
+- 404
+- 500
