@@ -1,0 +1,5 @@
+## Types of Users:
+- ADMIN
+- MANAGER
+- CATERER
+- EMPLOYEE
