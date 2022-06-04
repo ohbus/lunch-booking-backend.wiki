@@ -5,23 +5,23 @@
 - CATERER
 
 
-### `Caterer User`
+### `Caterer` User
 - Scan QR Code to provide lunch on the day.
 - See Upcoming Meal for the whole week or upcoming week.
 
 
-### `Employee User`
+### `Employee` User
 - Show QR Code to scan and avail lunch on the same day.
 - Select their meal preferences for each _day/week_ and the day(s) of the week they want to avail lunch.
 - Cancel their preferences/bookings prior to a week. (Fridays)
 
 
-### `Manager User`
+### `Manager` User
 - Approve/Revok Bookings
 - Same Role as **Caterer** and **Employee**
 
 
-### `Admin User`
+### `Admin` User
 - Manage all the roles and access of each user
 - Block user
 - Alter Data
