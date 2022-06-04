@@ -1,0 +1,38 @@
+## Common Page for all users
+- Login page
+- Signup page
+- Navbar
+- Dashboard
+
+
+## Navbar contents
+- Profile (Non-Editable)
+- Meals 
+- Logout
+
+
+## Pages for Caterer
+- Scan QR Code (Dashboard)
+- View Meal Preferences and User Data _(optional)_
+
+
+## Pages for Employee
+- Show QR (Dashboard)
+- Meal Booking (when activated)
+- Cancel Booking
+
+
+## Pages for Manager 
+- Same as **Employee.** (Dashboard) _(same as Employee)_
+- A different page for scanning QR Codes.
+- Review the bookings which are pending approval.
+- View Past Bookings.
+- View Meal Preferences and User Data _(optioanl)_ _(same as Caterer)_
+
+
+
+
+
+
+
+
