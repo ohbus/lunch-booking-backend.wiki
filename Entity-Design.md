@@ -20,6 +20,7 @@
 | user          | Long - (FK of User[id])   |
 | mealPrefernce | Boolean (false = NON_VEG) |
 | dayOfBooking  | Date (ISO_FORMAT)         |
+| claimed       | Boolean (false = NOT)     |
 | createdAt     | Long DATETIME(6)          |
 | creadtedBy    | String(30)                |
 | updatedAt     | Long DATETIME(6)          |
