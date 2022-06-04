@@ -6,6 +6,7 @@
   "id": 123,
   "meal_prefernce": "VEG/NON_VEG",
   "dayOfBooking": "YYYY-MM-DD",
+  "claimed": false,
   "createdAt": "000000000000",
   "creadtedBy": "hello@subho.xyz",
   "updatedAt": "0000000000000",
@@ -44,8 +45,8 @@
 
 ## Caterer Endpoints
 
-### `GET` `/bookings/qrcode?year=2024&weekOfYear=52`
-Get Bookings
+### `GET` `/bookings/count?year=2022&weekOfYear=52`
+Get Bookings Count
 
 #### Response Codes
 - 200
@@ -57,7 +58,7 @@ Get Bookings
 {
   "year": 2022,
   "weekOfYear": 52,
-  "meal_count"[
+  "meal_count": [
     {
       "day": "SUN"
       "VEG": 10
@@ -112,6 +113,7 @@ Scan a QR Code
   "id": 123,
   "meal_prefernce": "VEG/NON_VEG",
   "dayOfBooking": "YYYY-MM-DD",
+  "claimed": false,
   "createdAt": "000000000000",
   "creadtedBy": "hello@subho.xyz",
   "updatedAt": "0000000000000",
@@ -137,6 +139,7 @@ Show QR Code for current day booking
   "id": 123,
   "meal_prefernce": "VEG/NON_VEG",
   "dayOfBooking": "YYYY-MM-DD",
+  "claimed": false,
   "createdAt": "000000000000",
   "creadtedBy": "hello@subho.xyz",
   "updatedAt": "0000000000000",
@@ -144,5 +147,10 @@ Show QR Code for current day booking
 }
 ```
 
-### `GET` `/bookings/qrcode?year=2024&weekOfYear=52`
+### `GET` `/bookings?year=2024&weekOfYear=52`
 Get Bookings
+```json
+
+```
+
+
