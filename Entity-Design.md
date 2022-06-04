@@ -1,0 +1,12 @@
+## `USER` Table
+| Column Name    |     Column Definition     |
+|----------------|:-------------------------:|
+| id             | Long - (PK)               |
+| username       | String (50) - (UNQ)       |
+| password       | String (50)               |
+| meal_prefernce | Boolean (false = NON_VEG) |
+| deleted        | Boolean                   |
+| createdAt      | Long DATETIME(6)          |
+| creadtedBy     | String(30)                |
+| updatedAt      | Long DATETIME(6)          |
+| updatedBy      | String                    |
