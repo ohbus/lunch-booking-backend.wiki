@@ -24,3 +24,4 @@
 - Manage all the roles and access of each user
 - Block user
 - Alter Data
+- Same Role as **Caterer**, **Employee**, and **Manager**
