@@ -33,7 +33,7 @@
 {
   "id": 123,
   "username": "hello@subho.xyz",
-  "meal_prefernce": "VEG/NON_VEG"",
+  "meal_prefernce": "VEG/NON_VEG",
   "createdAt": "000000000000",
   "creadtedBy": "hello@subho.xyz",
   "updatedAt": "0000000000000",
