@@ -4,8 +4,10 @@
 - EMPLOYEE
 - CATERER
 
+
 ### `Caterer User`
 - Scan QR Code to provide lunch on the day.
+- See Upcoming Meal for the whole week or upcoming week.
 
 
 ### `Employee User`
