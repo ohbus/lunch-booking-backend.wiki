@@ -10,3 +10,17 @@
 | creadtedBy     | String(30)                |
 | updatedAt      | Long DATETIME(6)          |
 | updatedBy      | String                    |
+
+
+## `Booking` Table
+
+| Column Name   |     Column Definition     |
+|---------------|:-------------------------:|
+| id            | Long - (PK)               |
+| user          | Long - (FK of User[id])   |
+| mealPrefernce | Boolean (false = NON_VEG) |
+| dayOfBooking  | Date (ISO_FORMAT)         |
+| createdAt     | Long DATETIME(6)          |
+| creadtedBy    | String(30)                |
+| updatedAt     | Long DATETIME(6)          |
+| updatedBy     | String                    |
