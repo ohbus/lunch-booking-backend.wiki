@@ -150,7 +150,38 @@ Show QR Code for current day booking
 ### `GET` `/bookings?year=2024&weekOfYear=52`
 Get Bookings
 ```json
-
+[
+  {
+    "id": 123,
+    "meal_prefernce": "VEG/NON_VEG",
+    "dayOfBooking": "YYYY-MM-DD",
+    "claimed": false,
+    "createdAt": "000000000000",
+    "creadtedBy": "hello@subho.xyz",
+    "updatedAt": "0000000000000",
+    "updatedBy": "hello@subho.xyz"
+  },
+  {
+    "id": 123,
+    "meal_prefernce": "VEG/NON_VEG",
+    "dayOfBooking": "YYYY-MM-DD",
+    "claimed": false,
+    "createdAt": "000000000000",
+    "creadtedBy": "hello@subho.xyz",
+    "updatedAt": "0000000000000",
+    "updatedBy": "hello@subho.xyz"
+  },
+  {
+    "id": 123,
+    "meal_prefernce": "VEG/NON_VEG",
+    "dayOfBooking": "YYYY-MM-DD",
+    "claimed": false,
+    "createdAt": "000000000000",
+    "creadtedBy": "hello@subho.xyz",
+    "updatedAt": "0000000000000",
+    "updatedBy": "hello@subho.xyz"
+  }
+]
 ```
 
 
