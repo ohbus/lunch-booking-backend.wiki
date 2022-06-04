@@ -1,0 +1,3 @@
+## Caterer Endpoints
+
+### `POST` `/`
