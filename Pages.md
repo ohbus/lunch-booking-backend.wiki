@@ -7,7 +7,8 @@
 
 ## Navbar contents
 - Profile (Non-Editable)
-- Meals 
+    - (Fileds) User Metadata 
+- Meals _(optioanl)_
 - Logout
 
 
