@@ -1,3 +1,7 @@
+## Entity Strucuture
+![image](https://user-images.githubusercontent.com/13291222/172294550-243874e2-8641-41df-bb4e-d5bbf117083d.png)
+
+
 ## `User` Table
 | Column Name    |     Column Definition     |
 |----------------|:-------------------------:|
