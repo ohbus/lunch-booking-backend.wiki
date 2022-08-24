@@ -7,6 +7,13 @@
 
 ### `Caterer` User
 - Scan QR Code to provide lunch on the day.
+- See Bookings Data List for the current Day, with a dashboard count
+    - Veg Item
+        - Availed
+        - Available
+    - Non-Veg Item
+        - Availed
+        - Available
 - See Upcoming Meal for the whole week or upcoming week.
 
 
