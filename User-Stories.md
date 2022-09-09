@@ -25,6 +25,7 @@
 
 ### `Manager` User
 - Approve/Revok Bookings
+- Can create weekly menus
 - Same Role as **Caterer** and **Employee**
 
 
