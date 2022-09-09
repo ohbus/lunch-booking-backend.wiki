@@ -20,7 +20,7 @@
 ### `Employee` User
 - Show QR Code to scan and avail lunch on the same day.
 - Select their meal preferences for each _day/week_ and the day(s) of the week they want to avail lunch.
-- Cancel their preferences/bookings prior to a week. (Fridays)
+- Cancel their preferences/bookings prior to a set time.
 
 
 ### `Manager` User
