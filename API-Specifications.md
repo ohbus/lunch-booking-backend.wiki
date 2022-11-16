@@ -86,6 +86,8 @@ Login
 
 ```ts
 {
+    "username": "subhrodip.mohanta@subho.xyz",
+    "password": "12345678"
 }
 ```
 
@@ -105,8 +107,6 @@ Login Check Username
 - Security 🔓 
 [No Auth](#componentssecurityschemesnoauthauth)
 
-#### RequestBody
-
 #### Responses
 
 - 200 Successful response
@@ -122,8 +122,6 @@ Login Check Phone
 
 - Security 🔓 
 [No Auth](#componentssecurityschemesnoauthauth)
-
-#### RequestBody
 
 #### Responses
 
@@ -153,6 +151,8 @@ x-otp-validate-forget?: boolean
 
 ```ts
 {
+    "salt": 1,
+    "otp": 123456
 }
 ```
 
@@ -178,6 +178,7 @@ OTP Resend
 
 ```ts
 {
+    "salt": 1
 }
 ```
 
@@ -203,6 +204,7 @@ Forget Password Initiate
 
 ```ts
 {
+    "username": "subhrodip.mohanta@subho.xyz"
 }
 ```
 
@@ -228,6 +230,7 @@ Forget Password Update New Password
 
 ```ts
 {
+    "newPassword": "12345678"
 }
 ```
 
@@ -253,6 +256,8 @@ Change New Password
 
 ```ts
 {
+    "currentPassword": "12345678",
+    "updatedPassword": "23456789"
 }
 ```
 
@@ -278,6 +283,19 @@ Create Meal
 
 ```ts
 {
+    "name": "Pizza",
+    "date": "2022-12-23",
+    "mealOptions": [
+        {
+            "name": "Peri Peri Cheese"
+        },
+        {
+            "name": "Cheese Burst"
+        },
+        {
+            "name": "NonVeg Loaded"
+        }
+    ]
 }
 ```
 
@@ -351,8 +369,6 @@ Create Booking
 - Security 🔒 
 [Bearer Token](#componentssecurityschemesbearerauth)
 
-#### RequestBody
-
 #### Responses
 
 - 200 Successful response
@@ -368,8 +384,6 @@ Avail Booking
 
 - Security 🔒 
 [Bearer Token](#componentssecurityschemesbearerauth)
-
-#### RequestBody
 
 #### Responses
 
@@ -419,8 +433,6 @@ Avail Extra Meal
 - Security 🔒 
 [Bearer Token](#componentssecurityschemesbearerauth)
 
-#### RequestBody
-
 #### Responses
 
 - 200 Successful response
@@ -452,8 +464,6 @@ Activate Meal
 
 - Security 🔒 
 [Bearer Token](#componentssecurityschemesbearerauth)
-
-#### RequestBody
 
 #### Responses
 
@@ -487,8 +497,6 @@ Lock Meal
 - Security 🔒 
 [Bearer Token](#componentssecurityschemesbearerauth)
 
-#### RequestBody
-
 #### Responses
 
 - 200 Successful response
@@ -520,8 +528,6 @@ Ready Meal
 
 - Security 🔒 
 [Bearer Token](#componentssecurityschemesbearerauth)
-
-#### RequestBody
 
 #### Responses
 
