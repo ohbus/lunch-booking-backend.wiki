@@ -1,232 +1,528 @@
-## Models
+# Lunch Booking Backend
 
-### Booking Display Model
-```json
+> Version 1.0.0
+
+## Path Table
+
+| Method | Path | Description |
+| --- | --- | --- |
+| POST | [/login/register](#postloginregister) | New User Creation |
+| POST | [/login](#postlogin) | Login |
+| POST | [/login/check/username/subhrodip.mohanta@subho.xyz](#postlogincheckusernamesubhrodipmohantasubhoxyz) | Login Check Username |
+| POST | [/login/check/phone/9007400495](#postlogincheckphone9007400495) | Login Check Phone |
+| PUT | [/login/otp/validate](#putloginotpvalidate) | OTP Validate HEADER CHANGE |
+| POST | [/login/otp/resend](#postloginotpresend) | OTP Resend |
+| POST | [/login/forget](#postloginforget) | Forget Password Initiate |
+| POST | [/login/forget/new](#postloginforgetnew) | Forget Password Update New Password |
+| POST | [/login/passwd](#postloginpasswd) | Change New Password |
+| POST | [/meal/create](#postmealcreate) | Create Meal |
+| GET | [/booking](#getbooking) | Fetch Previous User Bookings |
+| GET | [/meal/true](#getmealtrue) | Fetch All Upcoming Meals |
+| GET | [/meal](#getmeal) | Show Upcoming Meal Options |
+| POST | [/booking/create/22](#postbookingcreate22) | Create Booking |
+| PUT | [/booking/avail/37](#putbookingavail37) | Avail Booking |
+| DELETE | [/booking/35](#deletebooking35) | Cancel Booking |
+| GET | [/booking/2022-12-23](#getbooking2022-12-23) | ALL Bookings for Date |
+| PUT | [/booking/pickup/18](#putbookingpickup18) | Avail Extra Meal |
+| GET | [/meal/false](#getmealfalse) | Fetch All Previous Meals |
+| PUT | [/meal/activate/11](#putmealactivate11) | Activate Meal |
+| DELETE | [/meal/activate/11](#deletemealactivate11) | Deactivate Meal |
+| PUT | [/meal/lock/11](#putmeallock11) | Lock Meal |
+| DELETE | [/meal/lock/11](#deletemeallock11) | Unlock Meal |
+| PUT | [/meal/ready/11](#putmealready11) | Ready Meal |
+| DELETE | [/meal/ready/11](#deletemealready11) | UnReady Meal |
+| GET | [/meal/available](#getmealavailable) | Fetch All Available Meals |
+
+## Reference Table
+
+| Name | Path | Description |
+| --- | --- | --- |
+| noauthAuth | [#/components/securitySchemes/noauthAuth](#componentssecurityschemesnoauthauth) |  |
+| bearerAuth | [#/components/securitySchemes/bearerAuth](#componentssecurityschemesbearerauth) |  |
+
+## Path Details
+
+***
+
+### [POST]/login/register
+
+- Summary  
+New User Creation
+
+- Security  
+noauthAuth  
+
+#### RequestBody
+
+- application/json
+
+```ts
 {
-  "id": 123,
-  "meal_prefernce": "VEG/NON_VEG",
-  "dayOfBooking": "YYYY-MM-DD",
-  "claimed": false,
-  "createdAt": "000000000000",
-  "creadtedBy": "hello@subho.xyz",
-  "updatedAt": "0000000000000",
-  "updatedBy": "hello@subho.xyz"
 }
 ```
 
-### Booking Create Model
-```json
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [POST]/login
+
+- Summary  
+Login
+
+- Security  
+noauthAuth  
+
+#### RequestBody
+
+- application/json
+
+```ts
 {
-  "weekOfYear": 52,
-  "year": 2022,
-  "SUN": "VEG/NON_VEG",
-  "MON": "VEG/NON_VEG",
-  "TUE": "VEG/NON_VEG",
-  "WED": "VEG/NON_VEG",
-  "THU": "VEG/NON_VEG",
-  "FRI": "VEG/NON_VEG",
-  "SAT": "VEG/NON_VEG"
 }
 ```
 
-### User Model
-```json
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [POST]/login/check/username/subhrodip.mohanta@subho.xyz
+
+- Summary  
+Login Check Username
+
+- Security  
+noauthAuth  
+
+#### RequestBody
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [POST]/login/check/phone/9007400495
+
+- Summary  
+Login Check Phone
+
+- Security  
+noauthAuth  
+
+#### RequestBody
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [PUT]/login/otp/validate
+
+- Summary  
+OTP Validate HEADER CHANGE
+
+- Security  
+noauthAuth  
+
+#### Headers
+
+```ts
+x-otp-validate-forget?: boolean
+```
+
+#### RequestBody
+
+- application/json
+
+```ts
 {
-  "id": 123,
-  "username": "hello@subho.xyz",
-  "meal_prefernce": "VEG/NON_VEG",
-  "createdAt": "000000000000",
-  "creadtedBy": "hello@subho.xyz",
-  "updatedAt": "0000000000000",
-  "updatedBy": "hello@subho.xyz"
 }
 ```
 
+#### Responses
 
-## Caterer Endpoints
+- 200 Successful response
 
-### `GET` `/bookings/count?year=2022&weekOfYear=52`
-Get Bookings Count
+`application/json`
 
-#### Request Parameters
-- year
-- weekOfYear
+***
 
-#### Response Codes
-- 200
-- 404
-- 500
+### [POST]/login/otp/resend
 
-#### Response Body for `200`
-```json
+- Summary  
+OTP Resend
+
+- Security  
+noauthAuth  
+
+#### RequestBody
+
+- application/json
+
+```ts
 {
-  "year": 2022,
-  "weekOfYear": 52,
-  "meal_count": [
-    {
-      "day": "SUN"
-      "VEG": 10
-      "NON_VEG": 10
-    },
-    {
-      "day": "MON"
-      "VEG": 10
-      "NON_VEG": 10
-    },
-    {
-      "day": "TUE"
-      "VEG": 10
-      "NON_VEG": 10
-    },
-    {
-      "day": "WED"
-      "VEG": 10
-      "NON_VEG": 10
-    },
-    {
-      "day": "THU"
-      "VEG": 10
-      "NON_VEG": 10
-    },
-    {
-      "day": "FRI"
-      "VEG": 10
-      "NON_VEG": 10
-    },
-    {
-      "day": "SAT"
-      "VEG": 10
-      "NON_VEG": 10
-    }
-  ]
 }
 ```
 
+#### Responses
 
-### `POST` `/bookings/scan/{booking_id}` 🔒 
-Scan a QR Code
+- 200 Successful response
 
-#### Response Codes
-- 200
-- 404
-- 500
+`application/json`
 
-#### Response Body for `200`
-```json
+***
+
+### [POST]/login/forget
+
+- Summary  
+Forget Password Initiate
+
+- Security  
+noauthAuth  
+
+#### RequestBody
+
+- application/json
+
+```ts
 {
-  "id": 123,
-  "meal_prefernce": "VEG/NON_VEG",
-  "dayOfBooking": "YYYY-MM-DD",
-  "claimed": false,
-  "createdAt": "000000000000",
-  "creadtedBy": "hello@subho.xyz",
-  "updatedAt": "0000000000000",
-  "updatedBy": "hello@subho.xyz"
 }
 ```
 
+#### Responses
 
-## Employee Endpoints
+- 200 Successful response
 
-### `GET` `/bookings/qrcode`
-Show QR Code for current day booking
+`application/json`
 
-#### Response Codes
-- 200
-- 204
-- 404
-- 500
+***
 
-#### Response Body for `200`
-```json
+### [POST]/login/forget/new
+
+- Summary  
+Forget Password Update New Password
+
+- Security  
+noauthAuth  
+
+#### RequestBody
+
+- application/json
+
+```ts
 {
-  "id": 123,
-  "meal_prefernce": "VEG/NON_VEG",
-  "dayOfBooking": "YYYY-MM-DD",
-  "claimed": false,
-  "createdAt": "000000000000",
-  "creadtedBy": "hello@subho.xyz",
-  "updatedAt": "0000000000000",
-  "updatedBy": "hello@subho.xyz"
 }
 ```
 
-### `GET` `/bookings?year=2024&weekOfYear=52`
-Get Bookings
+#### Responses
 
-#### Request Parameters
-- year
-- weekOfYear
+- 200 Successful response
 
-#### Response Codes
-- 200
-- 404
-- 500
+`application/json`
 
-#### Response Body for `200`
-```json
-[
-  {
-    "id": 123,
-    "meal_prefernce": "VEG/NON_VEG",
-    "dayOfBooking": "YYYY-MM-DD",
-    "claimed": false,
-    "createdAt": "000000000000",
-    "creadtedBy": "hello@subho.xyz",
-    "updatedAt": "0000000000000",
-    "updatedBy": "hello@subho.xyz"
-  },
-  {
-    "id": 123,
-    "meal_prefernce": "VEG/NON_VEG",
-    "dayOfBooking": "YYYY-MM-DD",
-    "claimed": false,
-    "createdAt": "000000000000",
-    "creadtedBy": "hello@subho.xyz",
-    "updatedAt": "0000000000000",
-    "updatedBy": "hello@subho.xyz"
-  },
-  {
-    "id": 123,
-    "meal_prefernce": "VEG/NON_VEG",
-    "dayOfBooking": "YYYY-MM-DD",
-    "claimed": false,
-    "createdAt": "000000000000",
-    "creadtedBy": "hello@subho.xyz",
-    "updatedAt": "0000000000000",
-    "updatedBy": "hello@subho.xyz"
-  }
-]
-```
+***
 
-### `POST` `/bookings`
-Make Bookings for a week
+### [POST]/login/passwd
 
-#### Request Body
-```json
+- Summary  
+Change New Password
+
+#### RequestBody
+
+- application/json
+
+```ts
 {
-  "weekOfYear": 52
-  "year": 2022
-  "SUN": "VEG/NON_VEG",
-  "MON": "VEG/NON_VEG",
-  "TUE": "VEG/NON_VEG",
-  "WED": "VEG/NON_VEG",
-  "THU": "VEG/NON_VEG",
-  "FRI": "VEG/NON_VEG",
-  "SAT": "VEG/NON_VEG",
 }
 ```
 
-#### Response Codes
-- 201
-- 404
-- 500
+#### Responses
 
+- 200 Successful response
 
-### `DELETE` `/bookings/{id}`
+`application/json`
+
+***
+
+### [POST]/meal/create
+
+- Summary  
+Create Meal
+
+- Security  
+bearerAuth  
+
+#### RequestBody
+
+- application/json
+
+```ts
+{
+}
+```
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [GET]/booking
+
+- Summary  
+Fetch Previous User Bookings
+
+#### Parameters(Query)
+
+```ts
+prev?: string
+```
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [GET]/meal/true
+
+- Summary  
+Fetch All Upcoming Meals
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [GET]/meal
+
+- Summary  
+Show Upcoming Meal Options
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [POST]/booking/create/22
+
+- Summary  
+Create Booking
+
+#### RequestBody
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [PUT]/booking/avail/37
+
+- Summary  
+Avail Booking
+
+#### RequestBody
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [DELETE]/booking/35
+
+- Summary  
 Cancel Booking
 
-#### Response Codes
-- 200
-- 404
-- 500
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [GET]/booking/2022-12-23
+
+- Summary  
+ALL Bookings for Date
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [PUT]/booking/pickup/18
+
+- Summary  
+Avail Extra Meal
+
+#### RequestBody
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [GET]/meal/false
+
+- Summary  
+Fetch All Previous Meals
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [PUT]/meal/activate/11
+
+- Summary  
+Activate Meal
+
+#### RequestBody
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [DELETE]/meal/activate/11
+
+- Summary  
+Deactivate Meal
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [PUT]/meal/lock/11
+
+- Summary  
+Lock Meal
+
+#### RequestBody
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [DELETE]/meal/lock/11
+
+- Summary  
+Unlock Meal
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [PUT]/meal/ready/11
+
+- Summary  
+Ready Meal
+
+#### RequestBody
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [DELETE]/meal/ready/11
+
+- Summary  
+UnReady Meal
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
+
+### [GET]/meal/available
+
+- Summary  
+Fetch All Available Meals
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+## References
+
+### #/components/securitySchemes/noauthAuth
+
+```ts
+{
+  "type": "http",
+  "scheme": "noauth"
+}
+```
+
+### #/components/securitySchemes/bearerAuth
+
+```ts
+{
+  "type": "http",
+  "scheme": "bearer"
+}
+```
