@@ -7,7 +7,7 @@
 | 🟧 POST | [/login/register](#postloginregister) | New User Creation |
 | 🟧 POST | [/login](#postlogin) | Login |
 | 🟧 POST | [/login/check/username/subhrodip.mohanta@subho.xyz](#postlogincheckusernamesubhrodipmohantasubhoxyz) | Login Check Username |
-| 🟧 POST | [/login/check/phone/9007400495](#postlogincheckphone9007400495) | Login Check Phone |
+| 🟧 POST | [/login/check/phone/9830098300](#postlogincheckphone9830098300) | Login Check Phone |
 | 🟦 PUT | [/login/otp/validate](#putloginotpvalidate) | OTP Validate HEADER CHANGE |
 | 🟧 POST | [/login/otp/resend](#postloginotpresend) | OTP Resend |
 | 🟧 POST | [/login/forget](#postloginforget) | Forget Password Initiate |
@@ -115,7 +115,7 @@ Login Check Username
 
 ***
 
-### [POST]`/login/check/phone/`9007400495
+### [POST]`/login/check/phone/`9830098300
 
 - Summary  
 Login Check Phone
