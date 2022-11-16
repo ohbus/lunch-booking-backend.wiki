@@ -48,7 +48,7 @@
 New User Creation
 
 - Security  
-noauthAuth  
+[noauthAuth](#componentssecurityschemesnoauthauth)
 
 #### RequestBody
 
@@ -78,7 +78,7 @@ noauthAuth
 Login
 
 - Security  
-noauthAuth  
+[noauthAuth](#componentssecurityschemesnoauthauth)
 
 #### RequestBody
 
@@ -103,7 +103,7 @@ noauthAuth
 Login Check Username
 
 - Security  
-noauthAuth  
+[noauthAuth](#componentssecurityschemesnoauthauth)
 
 #### RequestBody
 
@@ -121,7 +121,7 @@ noauthAuth
 Login Check Phone
 
 - Security  
-noauthAuth  
+[noauthAuth](#componentssecurityschemesnoauthauth)
 
 #### RequestBody
 
@@ -139,7 +139,7 @@ noauthAuth
 OTP Validate HEADER CHANGE
 
 - Security  
-noauthAuth  
+[noauthAuth](#componentssecurityschemesnoauthauth)
 
 #### Headers
 
@@ -170,7 +170,7 @@ x-otp-validate-forget?: boolean
 OTP Resend
 
 - Security  
-noauthAuth  
+[noauthAuth](#componentssecurityschemesnoauthauth)
 
 #### RequestBody
 
@@ -195,7 +195,7 @@ noauthAuth
 Forget Password Initiate
 
 - Security  
-noauthAuth  
+[noauthAuth](#componentssecurityschemesnoauthauth)
 
 #### RequestBody
 
@@ -220,7 +220,7 @@ noauthAuth
 Forget Password Update New Password
 
 - Security  
-noauthAuth  
+[noauthAuth](#componentssecurityschemesnoauthauth)
 
 #### RequestBody
 
