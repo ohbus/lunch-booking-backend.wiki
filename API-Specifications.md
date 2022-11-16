@@ -42,7 +42,7 @@
 
 ***
 
-### [POST]/login/register
+### [POST]`/login/register`
 
 - Summary  
 New User Creation
@@ -72,7 +72,7 @@ noauthAuth
 
 ***
 
-### [POST]/login
+### [POST]`/login`
 
 - Summary  
 Login
@@ -97,7 +97,7 @@ noauthAuth
 
 ***
 
-### [POST]/login/check/username/subhrodip.mohanta@subho.xyz
+### [POST]`/login/check/username/`subhrodip.mohanta@subho.xyz
 
 - Summary  
 Login Check Username
@@ -115,7 +115,7 @@ noauthAuth
 
 ***
 
-### [POST]/login/check/phone/9007400495
+### [POST]`/login/check/phone/`9007400495
 
 - Summary  
 Login Check Phone
@@ -133,7 +133,7 @@ noauthAuth
 
 ***
 
-### [PUT]/login/otp/validate
+### [PUT]`/login/otp/validate`
 
 - Summary  
 OTP Validate HEADER CHANGE
@@ -164,7 +164,7 @@ x-otp-validate-forget?: boolean
 
 ***
 
-### [POST]/login/otp/resend
+### [POST]`/login/otp/resend`
 
 - Summary  
 OTP Resend
@@ -189,7 +189,7 @@ noauthAuth
 
 ***
 
-### [POST]/login/forget
+### [POST]`/login/forget`
 
 - Summary  
 Forget Password Initiate
@@ -214,7 +214,7 @@ noauthAuth
 
 ***
 
-### [POST]/login/forget/new
+### [POST]`/login/forget/new`
 
 - Summary  
 Forget Password Update New Password
@@ -239,7 +239,7 @@ noauthAuth
 
 ***
 
-### [POST]/login/passwd
+### [POST]`/login/passwd`
 
 - Summary  
 Change New Password
@@ -261,7 +261,7 @@ Change New Password
 
 ***
 
-### [POST]/meal/create
+### [POST]`/meal/create`
 
 - Summary  
 Create Meal
@@ -286,7 +286,7 @@ bearerAuth
 
 ***
 
-### [GET]/booking
+### [GET]`/booking`
 
 - Summary  
 Fetch Previous User Bookings
@@ -305,7 +305,7 @@ prev?: string
 
 ***
 
-### [GET]/meal/true
+### [GET]`/meal/true`
 
 - Summary  
 Fetch All Upcoming Meals
@@ -318,7 +318,7 @@ Fetch All Upcoming Meals
 
 ***
 
-### [GET]/meal
+### [GET]`/meal`
 
 - Summary  
 Show Upcoming Meal Options
@@ -331,7 +331,7 @@ Show Upcoming Meal Options
 
 ***
 
-### [POST]/booking/create/22
+### [POST]`/booking/create/`22
 
 - Summary  
 Create Booking
@@ -346,7 +346,7 @@ Create Booking
 
 ***
 
-### [PUT]/booking/avail/37
+### [PUT]`/booking/avail/`37
 
 - Summary  
 Avail Booking
@@ -361,7 +361,7 @@ Avail Booking
 
 ***
 
-### [DELETE]/booking/35
+### [DELETE]`/booking/`35
 
 - Summary  
 Cancel Booking
@@ -374,7 +374,7 @@ Cancel Booking
 
 ***
 
-### [GET]/booking/2022-12-23
+### [GET]`/booking/`2022-12-23
 
 - Summary  
 ALL Bookings for Date
@@ -387,7 +387,7 @@ ALL Bookings for Date
 
 ***
 
-### [PUT]/booking/pickup/18
+### [PUT]`/booking/pickup/`18
 
 - Summary  
 Avail Extra Meal
@@ -402,7 +402,7 @@ Avail Extra Meal
 
 ***
 
-### [GET]/meal/false
+### [GET]`/meal/`false
 
 - Summary  
 Fetch All Previous Meals
@@ -415,7 +415,7 @@ Fetch All Previous Meals
 
 ***
 
-### [PUT]/meal/activate/11
+### [PUT]`/meal/activate/`11
 
 - Summary  
 Activate Meal
@@ -430,7 +430,7 @@ Activate Meal
 
 ***
 
-### [DELETE]/meal/activate/11
+### [DELETE]`/meal/activate/`11
 
 - Summary  
 Deactivate Meal
@@ -443,7 +443,7 @@ Deactivate Meal
 
 ***
 
-### [PUT]/meal/lock/11
+### [PUT]`/meal/lock/`11
 
 - Summary  
 Lock Meal
@@ -458,7 +458,7 @@ Lock Meal
 
 ***
 
-### [DELETE]/meal/lock/11
+### [DELETE]`/meal/lock/`11
 
 - Summary  
 Unlock Meal
@@ -471,7 +471,7 @@ Unlock Meal
 
 ***
 
-### [PUT]/meal/ready/11
+### [PUT]`/meal/ready/`11
 
 - Summary  
 Ready Meal
@@ -486,7 +486,7 @@ Ready Meal
 
 ***
 
-### [DELETE]/meal/ready/11
+### [DELETE]`/meal/ready/`11
 
 - Summary  
 UnReady Meal
@@ -499,7 +499,7 @@ UnReady Meal
 
 ***
 
-### [GET]/meal/available
+### [GET]`/meal/available`
 
 - Summary  
 Fetch All Available Meals
