@@ -35,8 +35,8 @@
 
 | Name | Path | Description |
 | --- | --- | --- |
-| noauthAuth | [#/components/securitySchemes/noauthAuth](#componentssecurityschemesnoauthauth) |  |
-| bearerAuth | [#/components/securitySchemes/bearerAuth](#componentssecurityschemesbearerauth) |  |
+| noauthAuth 🔓 | [#/components/securitySchemes/noauthAuth](#componentssecurityschemesnoauthauth) | No Authentication  |
+| bearerAuth 🔒 | [#/components/securitySchemes/bearerAuth](#componentssecurityschemesbearerauth) |  Bearer Token Authentication |
 
 ## Path Details
 
