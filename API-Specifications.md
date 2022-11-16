@@ -4,32 +4,32 @@
 
 | Method | Path | Description |
 | --- | --- | --- |
-| POST | [/login/register](#postloginregister) | New User Creation |
-| POST | [/login](#postlogin) | Login |
-| POST | [/login/check/username/subhrodip.mohanta@subho.xyz](#postlogincheckusernamesubhrodipmohantasubhoxyz) | Login Check Username |
-| POST | [/login/check/phone/9007400495](#postlogincheckphone9007400495) | Login Check Phone |
-| PUT | [/login/otp/validate](#putloginotpvalidate) | OTP Validate HEADER CHANGE |
-| POST | [/login/otp/resend](#postloginotpresend) | OTP Resend |
-| POST | [/login/forget](#postloginforget) | Forget Password Initiate |
-| POST | [/login/forget/new](#postloginforgetnew) | Forget Password Update New Password |
-| POST | [/login/passwd](#postloginpasswd) | Change New Password |
-| POST | [/meal/create](#postmealcreate) | Create Meal |
-| GET | [/booking](#getbooking) | Fetch Previous User Bookings |
-| GET | [/meal/true](#getmealtrue) | Fetch All Upcoming Meals |
-| GET | [/meal](#getmeal) | Show Upcoming Meal Options |
-| POST | [/booking/create/22](#postbookingcreate22) | Create Booking |
-| PUT | [/booking/avail/37](#putbookingavail37) | Avail Booking |
-| DELETE | [/booking/35](#deletebooking35) | Cancel Booking |
-| GET | [/booking/2022-12-23](#getbooking2022-12-23) | ALL Bookings for Date |
-| PUT | [/booking/pickup/18](#putbookingpickup18) | Avail Extra Meal |
-| GET | [/meal/false](#getmealfalse) | Fetch All Previous Meals |
-| PUT | [/meal/activate/11](#putmealactivate11) | Activate Meal |
-| DELETE | [/meal/activate/11](#deletemealactivate11) | Deactivate Meal |
-| PUT | [/meal/lock/11](#putmeallock11) | Lock Meal |
-| DELETE | [/meal/lock/11](#deletemeallock11) | Unlock Meal |
-| PUT | [/meal/ready/11](#putmealready11) | Ready Meal |
-| DELETE | [/meal/ready/11](#deletemealready11) | UnReady Meal |
-| GET | [/meal/available](#getmealavailable) | Fetch All Available Meals |
+| 🟧 POST | [/login/register](#postloginregister) | New User Creation |
+| 🟧 POST | [/login](#postlogin) | Login |
+| 🟧 POST | [/login/check/username/subhrodip.mohanta@subho.xyz](#postlogincheckusernamesubhrodipmohantasubhoxyz) | Login Check Username |
+| 🟧 POST | [/login/check/phone/9007400495](#postlogincheckphone9007400495) | Login Check Phone |
+| 🟦 PUT | [/login/otp/validate](#putloginotpvalidate) | OTP Validate HEADER CHANGE |
+| 🟧 POST | [/login/otp/resend](#postloginotpresend) | OTP Resend |
+| 🟧 POST | [/login/forget](#postloginforget) | Forget Password Initiate |
+| 🟧 POST | [/login/forget/new](#postloginforgetnew) | Forget Password Update New Password |
+| 🟧 POST | [/login/passwd](#postloginpasswd) | Change New Password |
+| 🟧 POST | [/meal/create](#postmealcreate) | Create Meal |
+| 🟩 GET | [/booking](#getbooking) | Fetch Previous User Bookings |
+| 🟩 GET | [/meal/true](#getmealtrue) | Fetch All Upcoming Meals |
+| 🟩 GET | [/meal](#getmeal) | Show Upcoming Meal Options |
+| 🟧 POST | [/booking/create/22](#postbookingcreate22) | Create Booking |
+| 🟦 PUT | [/booking/avail/37](#putbookingavail37) | Avail Booking |
+| 🟥 DELETE | [/booking/35](#deletebooking35) | Cancel Booking |
+| 🟩 GET | [/booking/2022-12-23](#getbooking2022-12-23) | ALL Bookings for Date |
+| 🟦 PUT | [/booking/pickup/18](#putbookingpickup18) | Avail Extra Meal |
+| 🟩 GET | [/meal/false](#getmealfalse) | Fetch All Previous Meals |
+| 🟦 PUT | [/meal/activate/11](#putmealactivate11) | Activate Meal |
+| 🟥 DELETE | [/meal/activate/11](#deletemealactivate11) | Deactivate Meal |
+| 🟦 PUT | [/meal/lock/11](#putmeallock11) | Lock Meal |
+| 🟥 DELETE | [/meal/lock/11](#deletemeallock11) | Unlock Meal |
+| 🟦 PUT | [/meal/ready/11](#putmealready11) | Ready Meal |
+| 🟥 DELETE | [/meal/ready/11](#deletemealready11) | UnReady Meal |
+| 🟩 GET | [/meal/available](#getmealavailable) | Fetch All Available Meals |
 
 ## Reference Table
 
