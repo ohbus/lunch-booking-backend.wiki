@@ -1,7 +1,5 @@
 # Lunch Booking Backend
 
-> Version 1.0.0
-
 ## Path Table
 
 | Method | Path | Description |
@@ -58,6 +56,11 @@ noauthAuth
 
 ```ts
 {
+    "emailId": "subhrodip.mohanta@subho.xyz",
+    "password": "12345678",
+    "firstName": "Subhrodip",
+    "lastName": "Mohanta",
+    "mobile": "9830098300"
 }
 ```
 
