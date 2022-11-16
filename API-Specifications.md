@@ -47,8 +47,8 @@
 - Summary  
 New User Creation
 
-- Security  
-[noauthAuth](#componentssecurityschemesnoauthauth)
+- Security 🔓 
+[No Auth](#componentssecurityschemesnoauthauth)
 
 #### RequestBody
 
@@ -77,8 +77,8 @@ New User Creation
 - Summary  
 Login
 
-- Security  
-[noauthAuth](#componentssecurityschemesnoauthauth)
+- Security 🔓 
+[No Auth](#componentssecurityschemesnoauthauth)
 
 #### RequestBody
 
@@ -102,8 +102,8 @@ Login
 - Summary  
 Login Check Username
 
-- Security  
-[noauthAuth](#componentssecurityschemesnoauthauth)
+- Security 🔓 
+[No Auth](#componentssecurityschemesnoauthauth)
 
 #### RequestBody
 
@@ -120,8 +120,8 @@ Login Check Username
 - Summary  
 Login Check Phone
 
-- Security  
-[noauthAuth](#componentssecurityschemesnoauthauth)
+- Security 🔓 
+[No Auth](#componentssecurityschemesnoauthauth)
 
 #### RequestBody
 
@@ -138,8 +138,8 @@ Login Check Phone
 - Summary  
 OTP Validate HEADER CHANGE
 
-- Security  
-[noauthAuth](#componentssecurityschemesnoauthauth)
+- Security 🔓 
+[No Auth](#componentssecurityschemesnoauthauth)
 
 #### Headers
 
@@ -169,8 +169,8 @@ x-otp-validate-forget?: boolean
 - Summary  
 OTP Resend
 
-- Security  
-[noauthAuth](#componentssecurityschemesnoauthauth)
+- Security 🔓 
+[No Auth](#componentssecurityschemesnoauthauth)
 
 #### RequestBody
 
@@ -194,8 +194,8 @@ OTP Resend
 - Summary  
 Forget Password Initiate
 
-- Security  
-[noauthAuth](#componentssecurityschemesnoauthauth)
+- Security 🔓 
+[No Auth](#componentssecurityschemesnoauthauth)
 
 #### RequestBody
 
@@ -219,8 +219,8 @@ Forget Password Initiate
 - Summary  
 Forget Password Update New Password
 
-- Security  
-[noauthAuth](#componentssecurityschemesnoauthauth)
+- Security 🔓 
+[No Auth](#componentssecurityschemesnoauthauth)
 
 #### RequestBody
 
@@ -244,6 +244,9 @@ Forget Password Update New Password
 - Summary  
 Change New Password
 
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
+
 #### RequestBody
 
 - application/json
@@ -266,8 +269,8 @@ Change New Password
 - Summary  
 Create Meal
 
-- Security  
-bearerAuth  
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
 
 #### RequestBody
 
@@ -291,6 +294,9 @@ bearerAuth
 - Summary  
 Fetch Previous User Bookings
 
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
+
 #### Parameters(Query)
 
 ```ts
@@ -310,6 +316,9 @@ prev?: string
 - Summary  
 Fetch All Upcoming Meals
 
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
+
 #### Responses
 
 - 200 Successful response
@@ -323,6 +332,9 @@ Fetch All Upcoming Meals
 - Summary  
 Show Upcoming Meal Options
 
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
+
 #### Responses
 
 - 200 Successful response
@@ -335,6 +347,9 @@ Show Upcoming Meal Options
 
 - Summary  
 Create Booking
+
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
 
 #### RequestBody
 
@@ -351,6 +366,9 @@ Create Booking
 - Summary  
 Avail Booking
 
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
+
 #### RequestBody
 
 #### Responses
@@ -366,6 +384,9 @@ Avail Booking
 - Summary  
 Cancel Booking
 
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
+
 #### Responses
 
 - 200 Successful response
@@ -379,6 +400,9 @@ Cancel Booking
 - Summary  
 ALL Bookings for Date
 
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
+
 #### Responses
 
 - 200 Successful response
@@ -391,6 +415,9 @@ ALL Bookings for Date
 
 - Summary  
 Avail Extra Meal
+
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
 
 #### RequestBody
 
@@ -407,6 +434,9 @@ Avail Extra Meal
 - Summary  
 Fetch All Previous Meals
 
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
+
 #### Responses
 
 - 200 Successful response
@@ -419,6 +449,9 @@ Fetch All Previous Meals
 
 - Summary  
 Activate Meal
+
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
 
 #### RequestBody
 
@@ -435,6 +468,9 @@ Activate Meal
 - Summary  
 Deactivate Meal
 
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
+
 #### Responses
 
 - 200 Successful response
@@ -447,6 +483,9 @@ Deactivate Meal
 
 - Summary  
 Lock Meal
+
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
 
 #### RequestBody
 
@@ -463,6 +502,9 @@ Lock Meal
 - Summary  
 Unlock Meal
 
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
+
 #### Responses
 
 - 200 Successful response
@@ -475,6 +517,9 @@ Unlock Meal
 
 - Summary  
 Ready Meal
+
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
 
 #### RequestBody
 
@@ -491,6 +536,9 @@ Ready Meal
 - Summary  
 UnReady Meal
 
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
+
 #### Responses
 
 - 200 Successful response
@@ -503,6 +551,9 @@ UnReady Meal
 
 - Summary  
 Fetch All Available Meals
+
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
 
 #### Responses
 
