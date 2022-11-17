@@ -50,7 +50,7 @@ New User Creation
 - Security 🔓 
 [No Auth](#componentssecurityschemesnoauthauth)
 
-#### RequestBody
+#### Request Body
 
 - application/json
 
@@ -100,7 +100,35 @@ Login
 - Security 🔓 
 [No Auth](#componentssecurityschemesnoauthauth)
 
-#### RequestBody
+#### Request Body
+
+- application/json
+
+```ts
+{
+    "jwtToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+    "user": {
+        "id": 23,
+        "firstName": "John",
+        "lastName": "Doe",
+        "emailId": "john.doe@subho.xyz",
+        "mobile": "9830098300",
+        "lastLogin": 1668698320470
+    }
+}
+```
+| JSON Field Name 	| Field Type 	| Necessity 	|                   Description                   	| Validation 	|
+|:---------------:	|:----------:	|:---------:	|:-----------------------------------------------:	|:----------:	|
+|     jwtToken    	|   string   	|  required 	| JSON Web Token containing the login information 	|  Not Blank 	|
+|       user      	|   object   	|  required 	|               Password of the user              	|  Not Blank 	|
+|        id       	|   number   	|  required 	|     Internal User ID for the logged in user     	|  Not Blank 	|
+|    firstName    	|   string   	|  required 	|              First Name of the User             	|  Not Blank 	|
+|     lastName    	|   string   	|  required 	|              Last Name of the User              	|  Not Blank 	|
+|     emailId     	|   string   	|  required 	|         Email ID or Login ID of the User        	|  Not Blank 	|
+|      mobile     	|   string   	|  optional 	|            Mobile Number of the User            	|            	|
+|    lastLogin    	|   number   	|  required 	|    Epoch Milliseconds of the last Login Time    	|  Not Blank 	|
+
+#### Response Body
 
 - application/json
 
@@ -175,6 +203,34 @@ x-otp-validate-forget?: boolean
     "otp": 123456
 }
 ```
+
+#### Request Body
+
+- application/json
+
+```ts
+{
+    "jwtToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+    "user": {
+        "id": 23,
+        "firstName": "John",
+        "lastName": "Doe",
+        "emailId": "john.doe@subho.xyz",
+        "mobile": "9830098300",
+        "lastLogin": 1668698320470
+    }
+}
+```
+| JSON Field Name 	| Field Type 	| Necessity 	|                   Description                   	| Validation 	|
+|:---------------:	|:----------:	|:---------:	|:-----------------------------------------------:	|:----------:	|
+|     jwtToken    	|   string   	|  required 	| JSON Web Token containing the login information 	|  Not Blank 	|
+|       user      	|   object   	|  required 	|               Password of the user              	|  Not Blank 	|
+|        id       	|   number   	|  required 	|     Internal User ID for the logged in user     	|  Not Blank 	|
+|    firstName    	|   string   	|  required 	|              First Name of the User             	|  Not Blank 	|
+|     lastName    	|   string   	|  required 	|              Last Name of the User              	|  Not Blank 	|
+|     emailId     	|   string   	|  required 	|         Email ID or Login ID of the User        	|  Not Blank 	|
+|      mobile     	|   string   	|  optional 	|            Mobile Number of the User            	|            	|
+|    lastLogin    	|   number   	|  required 	|    Epoch Milliseconds of the last Login Time    	|  Not Blank 	|
 
 #### Responses
 
