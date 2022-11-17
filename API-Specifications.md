@@ -63,6 +63,13 @@ New User Creation
     "mobile": "9830098300"
 }
 ```
+| JSON Field Name 	| Field Type 	| Necessity 	|                    Description                    	|      Validation      	|
+|:---------------:	|:----------:	|:---------:	|:-------------------------------------------------:	|:--------------------:	|
+|     emailId     	|   string   	|  required 	| Email ID of the user, this will be used for login 	| Not Blank and Unique 	|
+|     password    	|   string   	|  required 	|                password of the user               	|       Not Blank      	|
+|    firstName    	|   string   	|  required 	|               First Name of the User              	|       Not Blank      	|
+|     lastName    	|   string   	|  required 	|               Last Name of the User               	|       Not Blank      	|
+|      mobile     	|   string   	|  optional 	|             Mobile Number of the User             	|        Unique        	|
 
 #### Responses
 
