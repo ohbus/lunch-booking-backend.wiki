@@ -30,7 +30,7 @@
 | 🟦 PUT | [/meal/ready/11](#putmealready11) | Ready Meal |
 | 🟥 DELETE | [/meal/ready/11](#deletemealready11) | UnReady Meal |
 | 🟩 GET | [/meal/available](#getmealavailable) | Fetch All Available Meals |
-| 🟩 GET | [/meal/count/1](#mealcount1) | Fetch Meal Count By Date |
+| 🟩 GET | [/meal/count/1](#getmealcount1) | Fetch Meal Count By Date |
 
 ## Reference Table
 
@@ -646,7 +646,7 @@ Fetch All Available Meals
 
 ***
 
-### [GET]`/meal/count/1`
+### [GET]`/meal/count/`1
 
 - Summary  
 Fetch Meal Count By Date
