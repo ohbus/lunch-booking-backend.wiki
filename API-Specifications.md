@@ -569,6 +569,19 @@ Fetch All Available Meals
 
 ## References
 
+### Error Response Body
+
+```ts
+{
+    "message": "Email ID already exists",
+    "timestamp": 1668688031617
+}
+```
+| JSON Field Name 	| Field Type 	| Necessity 	|                     Description                     	|
+|:---------------:	|:----------:	|:---------:	|:---------------------------------------------------:	|
+|     message     	|   string   	|  required 	|             User Friendly Error Message             	|
+|    timestamp    	|   number   	|  required 	| Epoch Milliseconds timestamp of the error generated 	|
+
 ### #/components/securitySchemes/noauthAuth
 
 ```ts
