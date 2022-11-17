@@ -30,6 +30,7 @@
 | 🟦 PUT | [/meal/ready/11](#putmealready11) | Ready Meal |
 | 🟥 DELETE | [/meal/ready/11](#deletemealready11) | UnReady Meal |
 | 🟩 GET | [/meal/available](#getmealavailable) | Fetch All Available Meals |
+| 🟩 GET | [/meal/count/1](#mealcount1) | Fetch Meal Count By Date |
 
 ## Reference Table
 
@@ -642,6 +643,45 @@ Fetch All Available Meals
 - 200 Successful response
 
 `application/json`
+
+***
+
+### [GET]`/meal/count/1`
+
+- Summary  
+Fetch Meal Count By Date
+
+- Security 🔒 
+[Bearer Token](#componentssecurityschemesbearerauth)
+
+#### Response Body
+
+- `application/json`
+
+```ts
+{
+    "mealOptionCountWithId": {
+        "1": {
+            "redeemed": 0,
+            "available": 0,
+            "total": 0
+        },
+        "2": {
+            "redeemed": 0,
+            "available": 0,
+            "total": 0
+        }
+    }
+}
+```
+
+#### Responses
+
+- 200 Successful response
+
+`application/json`
+
+***
 
 ## References
 
