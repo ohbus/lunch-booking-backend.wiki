@@ -71,6 +71,19 @@ New User Creation
 |     lastName    	|   string   	|  required 	|               Last Name of the User               	|                 Not Blank                	|
 |      mobile     	|   string   	|  optional 	|             Mobile Number of the User             	|                  Unique                  	|
 
+#### Response Body
+
+- `application/json`
+
+```ts
+{
+    "salt": 3
+}
+```
+| JSON Field Name 	| Field Type 	| Necessity 	|                      Description                     	|           Validation          	|
+|:---------------:	|:----------:	|:---------:	|:----------------------------------------------------:	|:-----------------------------:	|
+|       salt      	|   number   	|  required 	| This Salt is required when you are verifying the OTP 	| Must be Greater then Zero `0` 	|
+
 #### Responses
 
 - 200 Successful response
