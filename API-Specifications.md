@@ -64,13 +64,13 @@ New User Creation
     "mobile": "9830098300"
 }
 ```
-| JSON Field Name 	| Field Type 	| Necessity 	|                    Description                    	|                Validation                	|
-|:---------------:	|:----------:	|:---------:	|:-------------------------------------------------:	|:----------------------------------------:	|
-|     emailId     	|   string   	|  required 	| Email ID of the user, this will be used for login 	| Not Blank and Unique and Domain specific 	|
-|     password    	|   string   	|  required 	|                password of the user               	|                 Not Blank                	|
-|    firstName    	|   string   	|  required 	|               First Name of the User              	|                 Not Blank                	|
-|     lastName    	|   string   	|  required 	|               Last Name of the User               	|                 Not Blank                	|
-|      mobile     	|   string   	|  optional 	|             Mobile Number of the User             	|                  Unique                  	|
+| JSON Field Name 	| Field Type 	| Necessity 	|                    Description                    	|                Validation                	| Default Value | 
+|:---------------:	|:----------:	|:---------:	|:-------------------------------------------------:	|:----------------------------------------:	| :---------------: |
+|     emailId     	|   string   	|  required 	| Email ID of the user, this will be used for login 	| Not Blank and Unique and Domain specific 	| |
+|     password    	|   string   	|  required 	|                password of the user               	|                 Not Blank                	| |
+|    firstName    	|   string   	|  required 	|               First Name of the User              	|                 Not Blank                	| |
+|     lastName    	|   string   	|  required 	|               Last Name of the User               	|                 Not Blank                	| |
+|      mobile     	|   string   	|  optional 	|             Mobile Number of the User             	|                  Unique                  	| null |
 
 #### Response Body
 
@@ -107,27 +107,10 @@ Login
 
 ```ts
 {
-    "jwtToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
-    "user": {
-        "id": 23,
-        "firstName": "John",
-        "lastName": "Doe",
-        "emailId": "john.doe@subho.xyz",
-        "mobile": "9830098300",
-        "lastLogin": 1668698320470
-    }
+    "username": "subhrodip.mohanta@subho.xyz",
+    "password": "12345678"
 }
 ```
-| JSON Field Name 	| Field Type 	| Necessity 	|                   Description                   	| Validation 	|
-|:---------------:	|:----------:	|:---------:	|:-----------------------------------------------:	|:----------:	|
-|     jwtToken    	|   string   	|  required 	| JSON Web Token containing the login information 	|  Not Blank 	|
-|       user      	|   object   	|  required 	|               Password of the user              	|  Not Blank 	|
-|        id       	|   number   	|  required 	|     Internal User ID for the logged in user     	|  Not Blank 	|
-|    firstName    	|   string   	|  required 	|              First Name of the User             	|  Not Blank 	|
-|     lastName    	|   string   	|  required 	|              Last Name of the User              	|  Not Blank 	|
-|     emailId     	|   string   	|  required 	|         Email ID or Login ID of the User        	|  Not Blank 	|
-|      mobile     	|   string   	|  optional 	|            Mobile Number of the User            	|            	|
-|    lastLogin    	|   number   	|  required 	|    Epoch Milliseconds of the last Login Time    	|  Not Blank 	|
 
 #### Response Body
 
@@ -135,10 +118,10 @@ Login
 
 ```ts
 {
-    "username": "subhrodip.mohanta@subho.xyz",
-    "password": "12345678"
+    "salt": 3
 }
 ```
+
 
 #### Responses
 
@@ -194,7 +177,7 @@ OTP Validate HEADER CHANGE
 x-otp-validate-forget?: boolean
 ```
 
-#### RequestBody
+#### Request Body
 
 - application/json
 
@@ -205,7 +188,7 @@ x-otp-validate-forget?: boolean
 }
 ```
 
-#### Request Body
+#### Response Body
 
 - application/json
 
@@ -249,7 +232,17 @@ OTP Resend
 - Security 🔓 
 [No Auth](#componentssecurityschemesnoauthauth)
 
-#### RequestBody
+#### Request Body
+
+- application/json
+
+```ts
+{
+    "salt": 1
+}
+```
+
+#### Request Body
 
 - application/json
 
@@ -275,13 +268,23 @@ Forget Password Initiate
 - Security 🔓 
 [No Auth](#componentssecurityschemesnoauthauth)
 
-#### RequestBody
+#### Request Body
 
 - application/json
 
 ```ts
 {
     "username": "subhrodip.mohanta@subho.xyz"
+}
+```
+
+#### Response Body
+
+- application/json
+
+```ts
+{
+    "salt": 1
 }
 ```
 
