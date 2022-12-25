@@ -304,7 +304,7 @@ Forget Password Update New Password
 - Security 🔓 
 [No Auth](#componentssecurityschemesnoauthauth)
 
-#### RequestBody
+#### Request Body
 
 - application/json
 
@@ -330,7 +330,7 @@ Change New Password
 - Security 🔒 
 [Bearer Token](#componentssecurityschemesbearerauth)
 
-#### RequestBody
+#### Request Body
 
 - application/json
 
@@ -357,7 +357,7 @@ Create Meal
 - Security 🔒 
 [Bearer Token](#componentssecurityschemesbearerauth)
 
-#### RequestBody
+#### Request Body
 
 - application/json
 
@@ -376,6 +376,35 @@ Create Meal
             "name": "NonVeg Loaded"
         }
     ]
+}
+```
+
+#### Response Body
+
+- application/json
+
+```ts
+{
+  "id": 66,
+  "name": "Pizza",
+  "date": "2022-12-23",
+  "mealOptions": [
+    {
+      "id": 70,
+      "name": "Peri Peri Cheese",
+      "count": 0
+    },
+    {
+      "id": 71,
+      "name": "Cheese Burst",
+      "count": 0
+    },
+    {
+      "id": 72,
+      "name": "NonVeg Loaded",
+      "count": 0
+    }
+  ]
 }
 ```
 
