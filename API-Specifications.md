@@ -416,7 +416,7 @@ Create Meal
 
 ***
 
-### [GET]`/booking`
+### [GET]`/booking/fetch`
 
 - Summary  
 Fetch Previous User Bookings
@@ -428,6 +428,24 @@ Fetch Previous User Bookings
 
 ```ts
 prev?: string
+```
+
+#### Response Body
+
+- application/json
+
+```ts
+[
+  {
+    "id": 17,
+    "firstName": "Subhrodip",
+    "lastName": "Mohanta",
+    "date": "2022-12-23",
+    "mealOption": "NonVeg Loaded",
+    "mealOptionId": 6,
+    "availedAt": 234245380
+  }
+]
 ```
 
 #### Responses
