@@ -1,1 +1,1 @@
-docs: comprehensively update and beautify API specifications
+docs: create beautiful and elegant wiki homepage
