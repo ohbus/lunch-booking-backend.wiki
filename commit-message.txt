@@ -1,1 +1,1 @@
-docs: update entity design
+docs: enhance and beautify entity design documentation
