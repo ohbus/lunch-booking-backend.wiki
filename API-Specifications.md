@@ -1,767 +1,382 @@
-# Lunch Booking Backend
 
-## Path Table
+# 🍽️ Lunch Booking System: API Specifications
 
-| Method | Path | Description |
-| --- | --- | --- |
-| 🟧 POST | [/login/register](#postloginregister) | New User Creation |
-| 🟧 POST | [/login](#postlogin) | Login |
-| 🟧 POST | [/login/check/username/subhrodip.mohanta@subho.xyz](#postlogincheckusernamesubhrodipmohantasubhoxyz) | Login Check Username |
-| 🟧 POST | [/login/check/phone/9830098300](#postlogincheckphone9830098300) | Login Check Phone |
-| 🟦 PUT | [/login/otp/validate](#putloginotpvalidate) | OTP Validate HEADER CHANGE |
-| 🟧 POST | [/login/otp/resend](#postloginotpresend) | OTP Resend |
-| 🟧 POST | [/login/forget](#postloginforget) | Forget Password Initiate |
-| 🟧 POST | [/login/forget/new](#postloginforgetnew) | Forget Password Update New Password |
-| 🟧 POST | [/login/passwd](#postloginpasswd) | Change New Password |
-| 🟧 POST | [/meal/create](#postmealcreate) | Create Meal |
-| 🟩 GET | [/booking](#getbooking) | Fetch Previous User Bookings |
-| 🟩 GET | [/meal/true](#getmealtrue) | Fetch All Upcoming Meals |
-| 🟩 GET | [/meal](#getmeal) | Show Upcoming Meal Options |
-| 🟧 POST | [/booking/create/22](#postbookingcreate22) | Create Booking |
-| 🟦 PUT | [/booking/avail/37](#putbookingavail37) | Avail Booking |
-| 🟥 DELETE | [/booking/35](#deletebooking35) | Cancel Booking |
-| 🟩 GET | [/booking/2022-12-23](#getbooking2022-12-23) | ALL Bookings for Date |
-| 🟦 PUT | [/booking/pickup/18](#putbookingpickup18) | Avail Extra Meal |
-| 🟩 GET | [/meal/false](#getmealfalse) | Fetch All Previous Meals |
-| 🟦 PUT | [/meal/activate/11](#putmealactivate11) | Activate Meal |
-| 🟥 DELETE | [/meal/activate/11](#deletemealactivate11) | Deactivate Meal |
-| 🟦 PUT | [/meal/lock/11](#putmeallock11) | Lock Meal |
-| 🟥 DELETE | [/meal/lock/11](#deletemeallock11) | Unlock Meal |
-| 🟦 PUT | [/meal/ready/11](#putmealready11) | Ready Meal |
-| 🟥 DELETE | [/meal/ready/11](#deletemealready11) | UnReady Meal |
-| 🟩 GET | [/meal/available](#getmealavailable) | Fetch All Available Meals |
-| 🟩 GET | [/meal/count/1](#getmealcount1) | Fetch Meal Count By Date |
+This document provides a detailed overview of the REST API for the Lunch Booking System.
 
-## Reference Table
+##  Authentication
 
-| Name | Path | Description |
-| --- | --- | --- |
-| noauthAuth | [#/components/securitySchemes/noauthAuth](#componentssecurityschemesnoauthauth) | 🔓 No Authentication  |
-| bearerAuth | [#/components/securitySchemes/bearerAuth](#componentssecurityschemesbearerauth) | 🔒 Bearer Token Authentication |
+The API uses two authentication schemes:
 
-## Path Details
+*   **🔓 No Auth:** These endpoints do not require an authentication token.
+*   **🔒 Bearer Token:** These endpoints require a `Bearer` token in the `Authorization` header.
 
-***
+## Error Response Body
 
-### [POST]`/login/register`
+All error responses will have the following structure:
 
-- Summary  
-New User Creation
-
-- Security 🔓 
-[No Auth](#componentssecurityschemesnoauthauth)
-
-#### Request Body
-
-- application/json
-
-```ts
+```json
 {
-    "emailId": "subhrodip.mohanta@subho.xyz",
-    "password": "12345678",
-    "firstName": "Subhrodip",
-    "lastName": "Mohanta",
-    "mobile": "9830098300"
-}
-```
-| JSON Field Name 	| Field Type 	| Necessity 	|                    Description                    	|                Validation                	| Default Value | 
-|:---------------:	|:----------:	|:---------:	|:-------------------------------------------------:	|:----------------------------------------:	| :---------------: |
-|     emailId     	|   string   	|  required 	| Email ID of the user, this will be used for login 	| Not Blank and Unique and Domain specific 	| |
-|     password    	|   string   	|  required 	|                password of the user               	|                 Not Blank                	| |
-|    firstName    	|   string   	|  required 	|               First Name of the User              	|                 Not Blank                	| |
-|     lastName    	|   string   	|  required 	|               Last Name of the User               	|                 Not Blank                	| |
-|      mobile     	|   string   	|  optional 	|             Mobile Number of the User             	|                  Unique                  	| null |
-
-#### Response Body
-
-- `application/json`
-
-```ts
-{
-    "salt": 3
-}
-```
-| JSON Field Name 	| Field Type 	| Necessity 	|                      Description                     	|           Validation          	|
-|:---------------:	|:----------:	|:---------:	|:----------------------------------------------------:	|:-----------------------------:	|
-|       salt      	|   number   	|  required 	| This Salt is required when you are verifying the OTP 	| Must be Greater then Zero `0` 	|
-
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [POST]`/login`
-
-- Summary  
-Login
-
-- Security 🔓 
-[No Auth](#componentssecurityschemesnoauthauth)
-
-#### Request Body
-
-- application/json
-
-```ts
-{
-    "username": "subhrodip.mohanta@subho.xyz",
-    "password": "12345678"
+    "message": "A user-friendly error message.",
+    "timestamp": 1668688031617
 }
 ```
 
-#### Response Body
+| Field Name  | Type   | Description                               |
+| :---------- | :----- | :---------------------------------------- |
+| `message`   | String | A user-friendly error message.            |
+| `timestamp` | Number | The epoch milliseconds timestamp of the error. |
 
-- application/json
+---
 
-```ts
+## 👤 User & Authentication
+
+### `POST /api/v1/register`
+
+*   **Description:** Creates a new user account.
+*   **Security:** 🔓 No Auth
+
+**Request Body** (`application/json`)
+
+```json
 {
-    "salt": 3
+    "emailId": "user@example.com",
+    "password": "password123",
+    "firstName": "John",
+    "lastName": "Doe",
+    "mobile": "1234567890"
 }
 ```
 
+**Response Body** (`application/json`)
 
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [POST]`/login/check/username/`subhrodip.mohanta@subho.xyz
-
-- Summary  
-Login Check Username
-
-- Security 🔓 
-[No Auth](#componentssecurityschemesnoauthauth)
-
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [POST]`/login/check/phone/`9830098300
-
-- Summary  
-Login Check Phone
-
-- Security 🔓 
-[No Auth](#componentssecurityschemesnoauthauth)
-
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [PUT]`/login/otp/validate`
-
-- Summary  
-OTP Validate HEADER CHANGE
-
-- Security 🔓 
-[No Auth](#componentssecurityschemesnoauthauth)
-
-#### Headers
-
-```ts
-x-otp-validate-forget?: boolean
-```
-
-#### Request Body
-
-- application/json
-
-```ts
+```json
 {
-    "salt": 1,
-    "otp": 123456
+    "salt": 12345
 }
 ```
 
-#### Response Body
+### `POST /api/v1/login`
 
-- application/json
+*   **Description:** Authenticates a user and returns a JWT token.
+*   **Security:** 🔓 No Auth
 
-```ts
+**Request Body** (`application/json`)
+
+```json
 {
-    "jwtToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+    "username": "user@example.com",
+    "password": "password123"
+}
+```
+
+**Response Body** (`application/json`)
+
+```json
+{
+    "jwtToken": "your.jwt.token",
     "user": {
-        "id": 23,
+        "id": 1,
         "firstName": "John",
         "lastName": "Doe",
-        "emailId": "john.doe@subho.xyz",
-        "mobile": "9830098300",
+        "emailId": "user@example.com",
+        "mobile": "1234567890",
         "lastLogin": 1668698320470
     }
 }
 ```
-| JSON Field Name 	| Field Type 	| Necessity 	|                   Description                   	| Validation 	|
-|:---------------:	|:----------:	|:---------:	|:-----------------------------------------------:	|:----------:	|
-|     jwtToken    	|   string   	|  required 	| JSON Web Token containing the login information 	|  Not Blank 	|
-|       user      	|   object   	|  required 	|               Password of the user              	|  Not Blank 	|
-|        id       	|   number   	|  required 	|     Internal User ID for the logged in user     	|  Not Blank 	|
-|    firstName    	|   string   	|  required 	|              First Name of the User             	|  Not Blank 	|
-|     lastName    	|   string   	|  required 	|              Last Name of the User              	|  Not Blank 	|
-|     emailId     	|   string   	|  required 	|         Email ID or Login ID of the User        	|  Not Blank 	|
-|      mobile     	|   string   	|  optional 	|            Mobile Number of the User            	|            	|
-|    lastLogin    	|   number   	|  required 	|    Epoch Milliseconds of the last Login Time    	|  Not Blank 	|
 
-#### Responses
+### `POST /api/v1/login/exists/user/{username}`
 
-- 200 Successful response
+*   **Description:** Checks if a username (email) exists.
+*   **Security:** 🔓 No Auth
 
-`application/json`
+**Response Body** (`application/json`)
 
-***
-
-### [POST]`/login/otp/resend`
-
-- Summary  
-OTP Resend
-
-- Security 🔓 
-[No Auth](#componentssecurityschemesnoauthauth)
-
-#### Request Body
-
-- application/json
-
-```ts
+```json
 {
-    "salt": 1
+    "found": true
 }
 ```
 
-#### Request Body
+### `POST /api/v1/login/exists/phone/{phone}`
 
-- application/json
+*   **Description:** Checks if a phone number exists.
+*   **Security:** 🔓 No Auth
 
-```ts
+**Response Body** (`application/json`)
+
+```json
 {
-    "salt": 1
+    "found": true
 }
 ```
 
-#### Responses
+### `PUT /api/v1/login/otp/validate`
 
-- 200 Successful response
+*   **Description:** Validates an OTP for login or password reset.
+*   **Security:** 🔓 No Auth
 
-`application/json`
+**Headers**
 
-***
+*   `x-otp-validate-forget` (Boolean, optional): Set to `true` if validating for a password reset.
 
-### [POST]`/login/forget`
+**Request Body** (`application/json`)
 
-- Summary  
-Forget Password Initiate
-
-- Security 🔓 
-[No Auth](#componentssecurityschemesnoauthauth)
-
-#### Request Body
-
-- application/json
-
-```ts
+```json
 {
-    "username": "subhrodip.mohanta@subho.xyz"
+    "salt": 12345,
+    "otp": 123456
 }
 ```
 
-#### Response Body
+**Response Body** (`application/json`)
 
-- application/json
-
-```ts
+```json
 {
-    "salt": 1
+    "jwtToken": "your.jwt.token",
+    "user": {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Doe",
+        "emailId": "user@example.com",
+        "mobile": "1234567890",
+        "lastLogin": 1668698320470
+    }
 }
 ```
 
-#### Responses
+### `POST /api/v1/login/otp/resend`
 
-- 200 Successful response
+*   **Description:** Resends an OTP.
+*   **Security:** 🔓 No Auth
 
-`application/json`
+**Request Body** (`application/json`)
 
-***
-
-### [POST]`/login/forget/new`
-
-- Summary  
-Forget Password Update New Password
-
-- Security 🔓 
-[No Auth](#componentssecurityschemesnoauthauth)
-
-#### Request Body
-
-- application/json
-
-```ts
+```json
 {
-    "newPassword": "12345678"
+    "salt": 12345
 }
 ```
 
-#### Responses
+### `POST /api/v1/login/password/forget`
 
-- 200 Successful response
+*   **Description:** Initiates the forget password flow.
+*   **Security:** 🔓 No Auth
 
-`application/json`
+**Request Body** (`application/json`)
 
-***
-
-### [POST]`/login/passwd`
-
-- Summary  
-Change New Password
-
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
-
-#### Request Body
-
-- application/json
-
-```ts
+```json
 {
-    "currentPassword": "12345678",
-    "updatedPassword": "23456789"
+    "username": "user@example.com"
 }
 ```
 
-#### Responses
+**Response Body** (`application/json`)
 
-- 200 Successful response
+```json
+{
+    "salt": 12345
+}
+```
 
-`application/json`
+### `POST /api/v1/login/password/forget/new`
 
-***
+*   **Description:** Sets a new password after a forget password request.
+*   **Security:** 🔓 No Auth
 
-### [POST]`/meal/create`
+**Request Body** (`application/json`)
 
-- Summary  
-Create Meal
+```json
+{
+    "newPassword": "newPassword123"
+}
+```
 
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
+### `POST /api/v1/login/password/change`
 
-#### Request Body
+*   **Description:** Changes the password for a logged-in user.
+*   **Security:** 🔒 Bearer Token
 
-- application/json
+**Request Body** (`application/json`)
 
-```ts
+```json
+{
+    "currentPassword": "password123",
+    "updatedPassword": "newPassword123"
+}
+```
+
+---
+
+## 🍔 Meal Management
+
+### `POST /api/v1/meal`
+
+*   **Description:** Creates a new meal with options.
+*   **Security:** 🔒 Bearer Token (Admin or Manager)
+
+**Request Body** (`application/json`)
+
+```json
 {
     "name": "Pizza",
-    "date": "2022-12-23",
+    "date": "2023-12-31",
     "mealOptions": [
         {
-            "name": "Peri Peri Cheese"
+            "name": "Veg"
         },
         {
-            "name": "Cheese Burst"
-        },
-        {
-            "name": "NonVeg Loaded"
+            "name": "Non-Veg"
         }
     ]
 }
 ```
 
-#### Response Body
+**Response Body** (`application/json`)
 
-- application/json
-
-```ts
+```json
 {
-  "id": 66,
-  "name": "Pizza",
-  "date": "2022-12-23",
-  "mealOptions": [
-    {
-      "id": 70,
-      "name": "Peri Peri Cheese",
-      "count": 0
-    },
-    {
-      "id": 71,
-      "name": "Cheese Burst",
-      "count": 0
-    },
-    {
-      "id": 72,
-      "name": "NonVeg Loaded",
-      "count": 0
-    }
-  ]
+    "id": 1,
+    "name": "Pizza",
+    "date": "2023-12-31",
+    "mealOptions": [
+        {
+            "id": 1,
+            "name": "Veg",
+            "count": 0
+        },
+        {
+            "id": 2,
+            "name": "Non-Veg",
+            "count": 0
+        }
+    ]
 }
 ```
 
-#### Responses
+### `GET /api/v1/meal/all/{today}`
 
-- 200 Successful response
+*   **Description:** Fetches all meals. Set `today` to `true` to get only today's meals.
+*   **Security:** 🔒 Bearer Token (Admin, Manager, or Caterer)
 
-`application/json`
+### `GET /api/v1/meal/user`
 
-***
+*   **Description:** Fetches all meals available for the current user.
+*   **Security:** 🔒 Bearer Token
 
-### [GET]`/booking/fetch`
+### `GET /api/v1/meal/available`
 
-- Summary  
-Fetch Previous User Bookings
+*   **Description:** Fetches all available meal options for today.
+*   **Security:** 🔒 Bearer Token
 
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
+### `PUT /api/v1/meal/{mealId}/activate`
 
-#### Parameters(Query)
+*   **Description:** Activates a meal.
+*   **Security:** 🔒 Bearer Token (Admin or Manager)
 
-```ts
-prev?: string
-```
+### `DELETE /api/v1/meal/{mealId}/activate`
 
-#### Response Body
+*   **Description:** Deactivates a meal.
+*   **Security:** 🔒 Bearer Token (Admin or Manager)
 
-- application/json
+### `PUT /api/v1/meal/{mealId}/lock`
 
-```ts
-[
-  {
-    "id": 17,
-    "firstName": "Subhrodip",
-    "lastName": "Mohanta",
-    "date": "2022-12-23",
-    "mealOption": "NonVeg Loaded",
-    "mealOptionId": 6,
-    "availedAt": 234245380
-  }
-]
-```
+*   **Description:** Locks a meal to prevent new bookings.
+*   **Security:** 🔒 Bearer Token (Admin or Manager)
 
-#### Responses
+### `DELETE /api/v1/meal/{mealId}/lock`
 
-- 200 Successful response
+*   **Description:** Unlocks a meal to allow new bookings.
+*   **Security:** 🔒 Bearer Token (Admin or Manager)
 
-`application/json`
+### `PUT /api/v1/meal/{mealId}/ready`
 
-***
+*   **Description:** Marks a meal as ready for pickup.
+*   **Security:** 🔒 Bearer Token (Admin or Manager)
 
-### [GET]`/meal/true`
+### `DELETE /api/v1/meal/{mealId}/ready`
 
-- Summary  
-Fetch All Upcoming Meals
+*   **Description:** Marks a meal as not ready for pickup.
+*   **Security:** 🔒 Bearer Token (Admin or Manager)
 
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
+### `GET /api/v1/meal/{mealId}/count`
 
-#### Responses
+*   **Description:** Fetches the meal count statistics for a specific meal.
+*   **Security:** 🔒 Bearer Token (Admin, Manager, or Caterer)
 
-- 200 Successful response
+**Response Body** (`application/json`)
 
-`application/json`
-
-***
-
-### [GET]`/meal`
-
-- Summary  
-Show Upcoming Meal Options
-
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
-
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [POST]`/booking/create/`22
-
-- Summary  
-Create Booking
-
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
-
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [PUT]`/booking/avail/`37
-
-- Summary  
-Avail Booking
-
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
-
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [DELETE]`/booking/`35
-
-- Summary  
-Cancel Booking
-
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
-
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [GET]`/booking/`2022-12-23
-
-- Summary  
-ALL Bookings for Date
-
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
-
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [PUT]`/booking/pickup/`18
-
-- Summary  
-Avail Extra Meal
-
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
-
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [GET]`/meal/`false
-
-- Summary  
-Fetch All Previous Meals
-
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
-
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [PUT]`/meal/activate/`11
-
-- Summary  
-Activate Meal
-
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
-
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [DELETE]`/meal/activate/`11
-
-- Summary  
-Deactivate Meal
-
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
-
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [PUT]`/meal/lock/`11
-
-- Summary  
-Lock Meal
-
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
-
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [DELETE]`/meal/lock/`11
-
-- Summary  
-Unlock Meal
-
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
-
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [PUT]`/meal/ready/`11
-
-- Summary  
-Ready Meal
-
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
-
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [DELETE]`/meal/ready/`11
-
-- Summary  
-UnReady Meal
-
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
-
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [GET]`/meal/available`
-
-- Summary  
-Fetch All Available Meals
-
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
-
-#### Responses
-
-- 200 Successful response
-
-`application/json`
-
-***
-
-### [GET]`/meal/count/`1
-
-- Summary  
-Fetch Meal Count By Date
-
-- Security 🔒 
-[Bearer Token](#componentssecurityschemesbearerauth)
-
-#### Response Body
-
-- `application/json`
-
-```ts
+```json
 {
     "mealOptionCountWithId": {
         "1": {
             "redeemed": 0,
-            "available": 0,
-            "total": 0
+            "available": 10,
+            "total": 10
         },
         "2": {
             "redeemed": 0,
-            "available": 0,
-            "total": 0
+            "available": 15,
+            "total": 15
         }
     }
 }
 ```
 
-#### Responses
+---
 
-- 200 Successful response
+## 📅 Booking Management
 
-`application/json`
+### `POST /api/v1/booking/meal/{mealOptionId}`
 
-***
+*   **Description:** Creates a booking for a specific meal option.
+*   **Security:** 🔒 Bearer Token
 
-## References
+**Response Body** (`application/json`)
 
-### Error Response Body
-
-```ts
+```json
 {
-    "message": "Email ID already exists",
-    "timestamp": 1668688031617
-}
-```
-| JSON Field Name 	| Field Type 	| Necessity 	|                     Description                     	|
-|:---------------:	|:----------:	|:---------:	|:---------------------------------------------------:	|
-|     message     	|   string   	|  required 	|             User Friendly Error Message             	|
-|    timestamp    	|   number   	|  required 	| Epoch Milliseconds timestamp of the error generated 	|
-
-### #/components/securitySchemes/noauthAuth
-
-```ts
-{
-  "type": "http",
-  "scheme": "noauth"
+    "bookingId": 123
 }
 ```
 
-### #/components/securitySchemes/bearerAuth
+### `GET /api/v1/booking/user`
 
-```ts
-{
-  "type": "http",
-  "scheme": "bearer"
-}
+*   **Description:** Fetches the bookings for the current user. Use `?prev=true` to get previous bookings.
+*   **Security:** 🔒 Bearer Token
+
+**Response Body** (`application/json`)
+
+```json
+[
+    {
+        "id": 1,
+        "firstName": "John",
+        "lastName": "Doe",
+        "date": "2023-12-31",
+        "mealOption": "Veg",
+        "mealOptionId": 1,
+        "availedAt": null
+    }
+]
 ```
+
+### `GET /api/v1/booking/all/{date}`
+
+*   **Description:** Fetches all bookings for a specific date.
+*   **Security:** 🔒 Bearer Token (Admin, Manager, or Caterer)
+
+### `PUT /api/v1/booking/{bookingId}/avail`
+
+*   **Description:** Marks a booking as availed.
+*   **Security:** 🔒 Bearer Token (Admin, Manager, or Caterer)
+
+### `DELETE /api/v1/booking/{bookingId}`
+
+*   **Description:** Cancels a booking.
+*   **Security:** 🔒 Bearer Token
+
+### `PUT /api/v1/booking/pickup/{mealOptionId}`
+
+*   **Description:** Claims an available meal.
+*   **Security:** 🔒 Bearer Token

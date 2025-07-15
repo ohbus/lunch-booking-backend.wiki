@@ -1,1 +1,1 @@
-docs: enhance and beautify entity design documentation
+docs: update and enhance API specifications
