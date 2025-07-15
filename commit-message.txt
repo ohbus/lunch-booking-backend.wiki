@@ -1,1 +1,1 @@
-docs: update and enhance API specifications
+docs: comprehensively update and beautify API specifications
